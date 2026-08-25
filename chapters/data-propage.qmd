@@ -22,7 +22,7 @@ Le protocole consiste à dénombrer et identifier les papillons parmi les 38 esp
 | site_departement | Département associé au site | |
 | site_zip_code | Code postal associé au site | |
 | surface | Surface du site en m^2 | |
-| objectifs | Usage du site | Liste à choix |
+| objectifs | Usage du site | Liste à choix ("autre", "biodiversite", "esthetique", "fourrage", "paturage", "recreatif", "reduction-des-couts-d'entretien", "") |
 | objectifs_autre | Usage du site | Remplissage libre |
 | frequentation | Estimation de la fréquentation du site (facteur qualitatif) | Liste à choix ("Nulle", "Faible", "Forte", NA) |
 | occupations_sol_anterieures | Type(s) d'occupation antérieure du sol (liste fermée) | |
