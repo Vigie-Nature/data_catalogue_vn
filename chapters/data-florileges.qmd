@@ -8,4 +8,87 @@ Le protocole consiste à recenser 60 espèces dans 10 carrés d’1m² au cœur 
 
 [champs export florileges](https://docs.google.com/spreadsheets/d/1v9Sd7cNzvrDxbCi9u0tnKZgz2Op6j7k2owASv5aepNU/edit?gid=83603403#gid=83603403)
 
+| Nom du champ | Description | Méthode d'encodage |
+|-------------------------|--------------------------|-------------------------|
+| observation_id | Identifiant unique par observation | Attribué |
+| session_id | Identifiant unique par session (ensemble d'observations) | Attribué |
+| protocole | Nom du protocole | |
+| structure_id | Identifiant unique | Attribué |
+| structure_nom | Nom de la structure | |
+| user_id | Identifiant unique par utilisateur | Attribué |
+| site_id | Identifiant unique par site | Attribué |
+| site | Nom du site | |
+| site_geometry | Géométrie du site (format polygone) | |
+| site_departement | Département associé au site | |
+| site_zip_code | Code postal associé au site | |
+| surface | Surface du site en $m^2$ | |
+| objectifs | Usage du site | Liste à choix ("autre", "biodiversite", "esthetique", "fourrage", "paturage", "recreatif", "reduction-des-couts-d'entretien", "") |
+| objectifs_autre | Usage du site | Remplissage libre |
+| frequentation | Estimation de la fréquentation du site (facteur qualitatif) | Liste à choix ("Nulle", "Faible", "Forte", NA) |
+| occupations_sol_anterieures | Type(s) d'occupation antérieure du sol (liste fermée) | |
+| occupations_sol_anterieures_autre | Type(s) d'occupation antérieure du sol | Remplissage libre |
+| site_creation | Date de création du site | |
+| travaux_anterieurs | Type(s) de travaux antérieurs (liste fermée) | |
+| travaux_anterieurs_autre | Type(s) de travaux antérieurs | Remplissage libre |
+| travaux_sol_anterieurs | Type(s) de travaux du sol antérieurs (liste fermée) | |
+| travaux_sol_anterieurs_autre | Type(s) de travaux du sol antérieurs | Remplissage libre |
+| frequence_travail_sol | Fréquence des travaux du sol (liste fermée) | Liste à choix ("A la mise en place", "Aucun", "Autre", "Je ne sais pas", "Régulier", NA) |
+| frequence_travail_sol_autre | Si fréquence "Autre", possibilité de préciser | Remplissage libre |
+| frequence_travail_sol_regulier | Si fréquence "Régulier", possibilité de préciser | Remplissage libre |
+| amendements | Type(s) d'amendement du sol | Liste à choix ("Aucun", "Autre", "Compost", "Engrais chimique", "Engrais organique", "Fumier", "Je ne sais pas") |
+| amendements_autre | Type d'amendement du sol complémentaire | Remplissage libre |
+| frequence_amendement | Fréquence des amendements | Liste à choix ("A la mise en place", "Aucun", "Autre", "Je ne sais pas", "Régulier", NA) |
+| frequence_amendement_autre | Si fréquence "Autre", possibilité de préciser | Remplissage libre |
+| frequence_amendement_regulier | Si fréquence "Régulier", possibilité de préciser | Remplissage libre |
+| session_date | Date de la session | Remplissage libre |
+| session_starting_time | Heure de début de la session | Remplissage libre |
+| session_ending_time	| Heure de fin de la session | Remplissage libre |
+| hauteur_vegetation | | |
+| milieux | Milieux du site | Liste  à choix ("autre", "bati", "bois", "champ-friche", "chemin-(pieton,-velo)", "culture", "eau", "gazon", "je-ne-sais-pas", "prairie", "route", "voie-ferree") |
+| milieux_autre	 | Milieux du site | Remplissage libre |
+| semis_sursemis | Présence de sursemis | Liste à choix ("Oui", "Non", "Je ne sais pas", NA) |
+| fauche | Type de fauche | Liste à choix ("Fauche(s) / tonte(s) broyée(s) (rotofil, gyrobroyage)", "Fauche(s) / tonte(s) coupée(s) (lame, faux, tondeuse)", "Je ne sais pas", "Pas de fauche(s) / tonte(s)", NA) |
+| periodes_fauches | Période(s) de fauche | Liste à choix multiple ("estivale-(juin-aout)", "precoce-(janvier-mai)", "tardive-(septembre---decembre)", "je-ne-sais-pas", "") |
+| frequence_fauches | Nombre de fauche par an | Liste à choix ("< 1/an", "1/an", "2/an", "> 2/an", "Je ne sais pas", NA) |
+| paturages | Type(s) de pâturage | Liste à choix multiple ("autre", "bovin", "caprin", "equide", "ovin", "pas-de-paturage", "je-ne-sais-pas", "") |
+| paturages_autre | Type de pâturage complémentaire | Remplissage libre |
+| pression_paturage | Pression du pâturage | |
+| duree_annuelle_paturage | Durée annuelle du pâturage | |
+| exportation_residus | Exportation ou non des résidus | Liste à choix ("Non", "Oui", "Je ne sais pas", NA) |
+| traitements_phyto	| Type(s) de traitement phytosanitaire | Liste à choix multiple ("anti-limaces", "aucun", "autre", "fongicide", "herbicide", "je-ne-sais-pas", "") |
+| traitements_phyto_autre | Type de traitement phytosanitaire complémentaire | Remplissage libre |
+| pressions | Pression(s) sur le milieu | Liste à choix multiple ("aucune", "autre", "cueillette", "incendies", "paturage-et-terriers-par-les-lapins-et-rongeurs", "travaux-sur-la-parcelle", "je-ne-sais-pas", "") |
+| pressions_autre | Pression sur le milieu complémentaire | Remplissage libre |
+| commentaire | Commentaire libre | Remplissage libre |
+| tiges_ligneuses_nombre_Q1 | | |
+| tiges_ligneuses_nombre_Q2 | | |
+| tiges_ligneuses_nombre_Q3 | | |
+| tiges_ligneuses_nombre_Q4 | | |
+| tiges_ligneuses_nombre_Q5 | | |
+| tiges_ligneuses_nombre_Q6 | | |
+| tiges_ligneuses_nombre_Q7 | | |
+| tiges_ligneuses_nombre_Q8 | | |
+| tiges_ligneuses_nombre_Q9 | | |
+| tiges_ligneuses_nombre_Q10 | | |
+| taxon | | |
+| taxon_nom_scientifique | | |
+| cd_nom | | |
+| taxon_count_Q1 | | |
+| taxon_count_Q2 | | |
+| taxon_count_Q3 | | |
+| taxon_count_Q4 | | |
+| taxon_count_Q5 | | |
+| taxon_count_Q6 | | |
+| taxon_count_Q7 | | |
+| taxon_count_Q8 | | |
+| taxon_count_Q9 | | |
+| taxon_count_Q10 | | |
+| taxon_count_hors_quadrat | | |
+| taxon_liste_florilege | | |
+| date_creation_bdd | | |
+| date_modification_bdd | | |
+| session_duration | | |
+| longitude | | |
+| latitude | | |
+
 ### Problèmes potentiels
