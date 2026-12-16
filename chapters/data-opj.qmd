@@ -1,6 +1,29 @@
-## Opération Papillons des Jardins {.unnumbered}
+## Opération Papillons {.unnumbered}
 
-Programme de suivi des lépidoptères destiné au grand public. 
+L'Opération Papillons est un programme de suivi des lépidoptères en France hexagonale destiné au grand public lancé en 2006 et toujours actif aujourd'hui.
+
+### [Protocole](https://www.vigienature.fr/fr/operation-papillons) et [saisie]((https://www.sciences-participatives-au-jardin.org/edito/papillons))
+
+Les participants réalisent autant de sessions d'observations souhaitées au cours d'une semaine dans un jardin privé ou public.
+
+Les identifications se concentrent sur une liste de 28 taxons ou groupe taxonomique les plus communes et facilement identifiable en France hexagonale, avec une liste additionnelle de 18 taxons.
+
+Pour chaque papillon observé et identifié, les participants notent le nombre maximal d'individus vus simultanément au cours de la semaine.
+Par exemple, s'ils observent 2 Vulcains le mardi et 3 Vulcains le vendredi, ils remonteront comme donnée l'observation de 3 Vulcains.
+
+Les participants remontent leurs observations en fin de semaine. La date de chaque participation est ensuite automatiquement réattribuée au lundi de cette semaine.
+
+::: {.callout-important title="Modifications historiques du protocole"}
+Entre 2006 et 2018 inclus, les participations étaient mensuelles et non hebdomadaire. Le protocole était identique mais les observations étaient remontées tous les mois. Le passage de remontées mensuelles à hebdomadaires a été fait le 1er janvier 2019.
+:::
+
+::: {.callout-note title="Évènements ayant impacté le programme"}
+2014 : Incident sur la plateforme de saisie
+
+2019 : Changement de l'outil de saisie des données.
+
+2025 : Cyberattaque bloquant l'accès aux sites de saisie de données de juillet 2025 à janvier 2026
+:::
 
 [Site OPJ](https://www.sciences-participatives-au-jardin.org/edito/papillons)
 
