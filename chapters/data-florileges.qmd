@@ -6,6 +6,8 @@ Florilèges est un programme de suivi de la flore en France hexagonale destiné 
 
 Le protocole consiste à recenser 60 espèces dans 10 carrés d’1m² au cœur même de la prairie. Plusieurs outils sont fournis aux gestionnaires : un livret d’accompagnement au protocole, des fiches de terrain complétées de deux guides d'identification des plantes (la «Clé des prairies» et la «Clé des Poacées»).
 
+En 2026, le programme a été adaptée à la partie méditerranéenne de la France avec un nouveau livret Florilèges méditerrannée.
+
 [Site de Florilèges](https://www.vigienature.fr/fr/florileges)
 
 ### Description des tables et des champs
@@ -25,7 +27,7 @@ Le protocole consiste à recenser 60 espèces dans 10 carrés d’1m² au cœur 
 | site_geometry | Géométrie du site (format polygone) | |
 | site_departement | Département associé au site | |
 | site_zip_code | Code postal associé au site | |
-| surface | Surface du site en $m^2$ | |
+| surface | Surface du site en $m^2$ | Champ libre en integer |
 | objectifs | Usage du site | Liste à choix ("autre", "biodiversite", "esthetique", "fourrage", "paturage", "recreatif", "reduction-des-couts-d'entretien", "") |
 | objectifs_autre | Usage du site | Remplissage libre |
 | frequentation | Estimation de la fréquentation du site (facteur qualitatif) | Liste à choix ("Nulle", "Faible", "Forte", NA) |
@@ -47,7 +49,7 @@ Le protocole consiste à recenser 60 espèces dans 10 carrés d’1m² au cœur 
 | session_date | Date de la session | Remplissage libre |
 | session_starting_time | Heure de début de la session | Remplissage libre |
 | session_ending_time	| Heure de fin de la session | Remplissage libre |
-| hauteur_vegetation | | |
+| hauteur_vegetation | Hauteur moyenne estimée de la végétation | Liste à choix ("< 20cm", "Entre 20 et 50cm", "Entre 50cm et 1m", "> 1m") |
 | milieux | Milieux du site | Liste  à choix ("autre", "bati", "bois", "champ-friche", "chemin-(pieton,-velo)", "culture", "eau", "gazon", "je-ne-sais-pas", "prairie", "route", "voie-ferree") |
 | milieux_autre	 | Milieux du site | Remplissage libre |
 | semis_sursemis | Présence de sursemis | Liste à choix ("Oui", "Non", "Je ne sais pas", NA) |
@@ -64,35 +66,35 @@ Le protocole consiste à recenser 60 espèces dans 10 carrés d’1m² au cœur 
 | pressions | Pression(s) sur le milieu | Liste à choix multiple ("aucune", "autre", "cueillette", "incendies", "paturage-et-terriers-par-les-lapins-et-rongeurs", "travaux-sur-la-parcelle", "je-ne-sais-pas", "") |
 | pressions_autre | Pression sur le milieu complémentaire | Remplissage libre |
 | commentaire | Commentaire libre | Remplissage libre |
-| tiges_ligneuses_nombre_Q1 | | |
-| tiges_ligneuses_nombre_Q2 | | |
-| tiges_ligneuses_nombre_Q3 | | |
-| tiges_ligneuses_nombre_Q4 | | |
-| tiges_ligneuses_nombre_Q5 | | |
-| tiges_ligneuses_nombre_Q6 | | |
-| tiges_ligneuses_nombre_Q7 | | |
-| tiges_ligneuses_nombre_Q8 | | |
-| tiges_ligneuses_nombre_Q9 | | |
-| tiges_ligneuses_nombre_Q10 | | |
-| taxon | | |
-| taxon_nom_scientifique | | |
-| cd_nom | | |
-| taxon_count_Q1 | | |
-| taxon_count_Q2 | | |
-| taxon_count_Q3 | | |
-| taxon_count_Q4 | | |
-| taxon_count_Q5 | | |
-| taxon_count_Q6 | | |
-| taxon_count_Q7 | | |
-| taxon_count_Q8 | | |
-| taxon_count_Q9 | | |
-| taxon_count_Q10 | | |
-| taxon_count_hors_quadrat | | |
-| taxon_liste_florilege | | |
-| date_creation_bdd | | |
-| date_modification_bdd | | |
-| session_duration | | |
-| longitude | | |
-| latitude | | |
+| tiges_ligneuses_nombre_Q1 | Nombre de tiges ligneuses dans le quadrat 1 | Remblissage libre (integer) |
+| tiges_ligneuses_nombre_Q2 | Nombre de tiges ligneuses dans le quadrat 2 | Remblissage libre (integer) |
+| tiges_ligneuses_nombre_Q3 | Nombre de tiges ligneuses dans le quadrat 3 | Remblissage libre (integer) |
+| tiges_ligneuses_nombre_Q4 | Nombre de tiges ligneuses dans le quadrat 4 | Remblissage libre (integer) |
+| tiges_ligneuses_nombre_Q5 | Nombre de tiges ligneuses dans le quadrat 5 | Remblissage libre (integer) |
+| tiges_ligneuses_nombre_Q6 | Nombre de tiges ligneuses dans le quadrat 6 | Remblissage libre (integer) |
+| tiges_ligneuses_nombre_Q7 | Nombre de tiges ligneuses dans le quadrat 7 | Remblissage libre (integer) |
+| tiges_ligneuses_nombre_Q8 | Nombre de tiges ligneuses dans le quadrat 8 | Remblissage libre (integer) |
+| tiges_ligneuses_nombre_Q9 | Nombre de tiges ligneuses dans le quadrat 9 | Remblissage libre (integer) |
+| tiges_ligneuses_nombre_Q10 | Nombre de tiges ligneuses dans le quadrat 10 | Remblissage libre (integer) |
+| taxon | Nom commun du taxon observé | |
+| taxon_nom_scientifique | Nom scientifique du taxon observé | |
+| cd_nom | CD_NOM du taxon | |
+| taxon_count_Q1 | Détection du taxon ou non sur le quadrat 1 | 0 ou 1 |
+| taxon_count_Q2 | Détection du taxon ou non sur le quadrat 2 | 0 ou 1 |
+| taxon_count_Q3 | Détection du taxon ou non sur le quadrat 3 | 0 ou 1 |
+| taxon_count_Q4 | Détection du taxon ou non sur le quadrat 4 | 0 ou 1 |
+| taxon_count_Q5 | Détection du taxon ou non sur le quadrat 5 | 0 ou 1 |
+| taxon_count_Q6 | Détection du taxon ou non sur le quadrat 6 | 0 ou 1 |
+| taxon_count_Q7 | Détection du taxon ou non sur le quadrat 7 | 0 ou 1 |
+| taxon_count_Q8 | Détection du taxon ou non sur le quadrat 8 | 0 ou 1 |
+| taxon_count_Q9 | Détection du taxon ou non sur le quadrat 9 | 0 ou 1 |
+| taxon_count_Q10 | Détection du taxon ou non sur le quadrat 10 | 0 ou 1 |
+| taxon_count_hors_quadrat | Détection du taxon ou non hors quadrat | 0 ou 1 |
+| taxon_liste_florilege | Est-ce que le taxon appartient ou non à la liste Florilèges | 0 ou 1 |
+| date_creation_bdd | Date de la création de l'observation en base de données | |
+| date_modification_bdd | Date de la modification de l'observation en base de données | |
+| session_duration | Durée de la session en secondes | |
+| longitude | Longitude du site | |
+| latitude | Latitude du site | |
 
 ### Problèmes potentiels
