@@ -54,6 +54,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -240,7 +269,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#description-des-tables-et-des-champs" id="toc-description-des-tables-et-des-champs" class="nav-link active" data-scroll-target="#description-des-tables-et-des-champs">Description des tables et des champs</a></li>
+  <li><a href="#protocole-et-saisie" id="toc-protocole-et-saisie" class="nav-link active" data-scroll-target="#protocole-et-saisie">Protocole et saisie</a></li>
+  <li><a href="#description-des-tables-et-des-champs" id="toc-description-des-tables-et-des-champs" class="nav-link" data-scroll-target="#description-des-tables-et-des-champs">Description des tables et des champs</a></li>
   <li><a href="#problèmes-potentiels" id="toc-problèmes-potentiels" class="nav-link" data-scroll-target="#problèmes-potentiels">Problèmes potentiels</a></li>
   </ul>
 </nav>
@@ -267,11 +297,432 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>Florilèges est un programme de suivi de la flore en France hexagonale destiné aux gestionnaires d’espaces verts lancé en 2015 et toujours actif aujourd’hui.</p>
+<section id="protocole-et-saisie" class="level3">
+<h3 class="anchored" data-anchor-id="protocole-et-saisie">Protocole et <a href="https://www.suivis-espaces-verts.fr/">saisie</a></h3>
 <p>Le protocole consiste à recenser 60 espèces dans 10 carrés d’1m² au cœur même de la prairie. Plusieurs outils sont fournis aux gestionnaires : un livret d’accompagnement au protocole, des fiches de terrain complétées de deux guides d’identification des plantes (la «Clé des prairies» et la «Clé des Poacées»).</p>
+<p>En 2026, le programme a été adaptée à la partie méditerranéenne de la France avec un nouveau livret Florilèges méditerrannée.</p>
 <p><a href="https://www.vigienature.fr/fr/florileges">Site de Florilèges</a></p>
+</section>
 <section id="description-des-tables-et-des-champs" class="level3">
 <h3 class="anchored" data-anchor-id="description-des-tables-et-des-champs">Description des tables et des champs</h3>
 <p><a href="https://docs.google.com/spreadsheets/d/1v9Sd7cNzvrDxbCi9u0tnKZgz2Op6j7k2owASv5aepNU/edit?gid=83603403#gid=83603403">champs export florileges</a></p>
+<table class="table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 34%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nom du champ</th>
+<th>Description</th>
+<th>Méthode d’encodage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>observation_id</td>
+<td>Identifiant unique par observation</td>
+<td>Attribué</td>
+</tr>
+<tr class="even">
+<td>session_id</td>
+<td>Identifiant unique par session (ensemble d’observations)</td>
+<td>Attribué</td>
+</tr>
+<tr class="odd">
+<td>protocole</td>
+<td>Nom du protocole</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>structure_id</td>
+<td>Identifiant unique</td>
+<td>Attribué</td>
+</tr>
+<tr class="odd">
+<td>structure_nom</td>
+<td>Nom de la structure</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>user_id</td>
+<td>Identifiant unique par utilisateur</td>
+<td>Attribué</td>
+</tr>
+<tr class="odd">
+<td>site_id</td>
+<td>Identifiant unique par site</td>
+<td>Attribué</td>
+</tr>
+<tr class="even">
+<td>site</td>
+<td>Nom du site</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>site_geometry</td>
+<td>Géométrie du site (format polygone)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>site_departement</td>
+<td>Département associé au site</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>site_zip_code</td>
+<td>Code postal associé au site</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>surface</td>
+<td>Surface du site en <span class="math inline">\(m^2\)</span></td>
+<td>Champ libre en integer</td>
+</tr>
+<tr class="odd">
+<td>objectifs</td>
+<td>Usage du site</td>
+<td>Liste à choix (“autre”, “biodiversite”, “esthetique”, “fourrage”, “paturage”, “recreatif”, “reduction-des-couts-d’entretien”, ““)</td>
+</tr>
+<tr class="even">
+<td>objectifs_autre</td>
+<td>Usage du site</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="odd">
+<td>frequentation</td>
+<td>Estimation de la fréquentation du site (facteur qualitatif)</td>
+<td>Liste à choix (“Nulle”, “Faible”, “Forte”, NA)</td>
+</tr>
+<tr class="even">
+<td>occupations_sol_anterieures</td>
+<td>Type(s) d’occupation antérieure du sol (liste fermée)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>occupations_sol_anterieures_autre</td>
+<td>Type(s) d’occupation antérieure du sol</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="even">
+<td>site_creation</td>
+<td>Date de création du site</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>travaux_anterieurs</td>
+<td>Type(s) de travaux antérieurs (liste fermée)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>travaux_anterieurs_autre</td>
+<td>Type(s) de travaux antérieurs</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="odd">
+<td>travaux_sol_anterieurs</td>
+<td>Type(s) de travaux du sol antérieurs (liste fermée)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>travaux_sol_anterieurs_autre</td>
+<td>Type(s) de travaux du sol antérieurs</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="odd">
+<td>frequence_travail_sol</td>
+<td>Fréquence des travaux du sol (liste fermée)</td>
+<td>Liste à choix (“A la mise en place”, “Aucun”, “Autre”, “Je ne sais pas”, “Régulier”, NA)</td>
+</tr>
+<tr class="even">
+<td>frequence_travail_sol_autre</td>
+<td>Si fréquence “Autre”, possibilité de préciser</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="odd">
+<td>frequence_travail_sol_regulier</td>
+<td>Si fréquence “Régulier”, possibilité de préciser</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="even">
+<td>amendements</td>
+<td>Type(s) d’amendement du sol</td>
+<td>Liste à choix (“Aucun”, “Autre”, “Compost”, “Engrais chimique”, “Engrais organique”, “Fumier”, “Je ne sais pas”)</td>
+</tr>
+<tr class="odd">
+<td>amendements_autre</td>
+<td>Type d’amendement du sol complémentaire</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="even">
+<td>frequence_amendement</td>
+<td>Fréquence des amendements</td>
+<td>Liste à choix (“A la mise en place”, “Aucun”, “Autre”, “Je ne sais pas”, “Régulier”, NA)</td>
+</tr>
+<tr class="odd">
+<td>frequence_amendement_autre</td>
+<td>Si fréquence “Autre”, possibilité de préciser</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="even">
+<td>frequence_amendement_regulier</td>
+<td>Si fréquence “Régulier”, possibilité de préciser</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="odd">
+<td>session_date</td>
+<td>Date de la session</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="even">
+<td>session_starting_time</td>
+<td>Heure de début de la session</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="odd">
+<td>session_ending_time</td>
+<td>Heure de fin de la session</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="even">
+<td>hauteur_vegetation</td>
+<td>Hauteur moyenne estimée de la végétation</td>
+<td>Liste à choix (“&lt; 20cm”, “Entre 20 et 50cm”, “Entre 50cm et 1m”, “&gt; 1m”)</td>
+</tr>
+<tr class="odd">
+<td>milieux</td>
+<td>Milieux du site</td>
+<td>Liste à choix (“autre”, “bati”, “bois”, “champ-friche”, “chemin-(pieton,-velo)”, “culture”, “eau”, “gazon”, “je-ne-sais-pas”, “prairie”, “route”, “voie-ferree”)</td>
+</tr>
+<tr class="even">
+<td>milieux_autre</td>
+<td>Milieux du site</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="odd">
+<td>semis_sursemis</td>
+<td>Présence de sursemis</td>
+<td>Liste à choix (“Oui”, “Non”, “Je ne sais pas”, NA)</td>
+</tr>
+<tr class="even">
+<td>fauche</td>
+<td>Type de fauche</td>
+<td>Liste à choix (“Fauche(s) / tonte(s) broyée(s) (rotofil, gyrobroyage)”, “Fauche(s) / tonte(s) coupée(s) (lame, faux, tondeuse)”, “Je ne sais pas”, “Pas de fauche(s) / tonte(s)”, NA)</td>
+</tr>
+<tr class="odd">
+<td>periodes_fauches</td>
+<td>Période(s) de fauche</td>
+<td>Liste à choix multiple (“estivale-(juin-aout)”, “precoce-(janvier-mai)”, “tardive-(septembre—decembre)”, “je-ne-sais-pas”, ““)</td>
+</tr>
+<tr class="even">
+<td>frequence_fauches</td>
+<td>Nombre de fauche par an</td>
+<td>Liste à choix (“&lt; 1/an”, “1/an”, “2/an”, “&gt; 2/an”, “Je ne sais pas”, NA)</td>
+</tr>
+<tr class="odd">
+<td>paturages</td>
+<td>Type(s) de pâturage</td>
+<td>Liste à choix multiple (“autre”, “bovin”, “caprin”, “equide”, “ovin”, “pas-de-paturage”, “je-ne-sais-pas”, ““)</td>
+</tr>
+<tr class="even">
+<td>paturages_autre</td>
+<td>Type de pâturage complémentaire</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="odd">
+<td>pression_paturage</td>
+<td>Pression du pâturage</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>duree_annuelle_paturage</td>
+<td>Durée annuelle du pâturage</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>exportation_residus</td>
+<td>Exportation ou non des résidus</td>
+<td>Liste à choix (“Non”, “Oui”, “Je ne sais pas”, NA)</td>
+</tr>
+<tr class="even">
+<td>traitements_phyto</td>
+<td>Type(s) de traitement phytosanitaire</td>
+<td>Liste à choix multiple (“anti-limaces”, “aucun”, “autre”, “fongicide”, “herbicide”, “je-ne-sais-pas”, ““)</td>
+</tr>
+<tr class="odd">
+<td>traitements_phyto_autre</td>
+<td>Type de traitement phytosanitaire complémentaire</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="even">
+<td>pressions</td>
+<td>Pression(s) sur le milieu</td>
+<td>Liste à choix multiple (“aucune”, “autre”, “cueillette”, “incendies”, “paturage-et-terriers-par-les-lapins-et-rongeurs”, “travaux-sur-la-parcelle”, “je-ne-sais-pas”, ““)</td>
+</tr>
+<tr class="odd">
+<td>pressions_autre</td>
+<td>Pression sur le milieu complémentaire</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="even">
+<td>commentaire</td>
+<td>Commentaire libre</td>
+<td>Remplissage libre</td>
+</tr>
+<tr class="odd">
+<td>tiges_ligneuses_nombre_Q1</td>
+<td>Nombre de tiges ligneuses dans le quadrat 1</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="even">
+<td>tiges_ligneuses_nombre_Q2</td>
+<td>Nombre de tiges ligneuses dans le quadrat 2</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="odd">
+<td>tiges_ligneuses_nombre_Q3</td>
+<td>Nombre de tiges ligneuses dans le quadrat 3</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="even">
+<td>tiges_ligneuses_nombre_Q4</td>
+<td>Nombre de tiges ligneuses dans le quadrat 4</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="odd">
+<td>tiges_ligneuses_nombre_Q5</td>
+<td>Nombre de tiges ligneuses dans le quadrat 5</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="even">
+<td>tiges_ligneuses_nombre_Q6</td>
+<td>Nombre de tiges ligneuses dans le quadrat 6</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="odd">
+<td>tiges_ligneuses_nombre_Q7</td>
+<td>Nombre de tiges ligneuses dans le quadrat 7</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="even">
+<td>tiges_ligneuses_nombre_Q8</td>
+<td>Nombre de tiges ligneuses dans le quadrat 8</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="odd">
+<td>tiges_ligneuses_nombre_Q9</td>
+<td>Nombre de tiges ligneuses dans le quadrat 9</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="even">
+<td>tiges_ligneuses_nombre_Q10</td>
+<td>Nombre de tiges ligneuses dans le quadrat 10</td>
+<td>Remblissage libre (integer)</td>
+</tr>
+<tr class="odd">
+<td>taxon</td>
+<td>Nom commun du taxon observé</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>taxon_nom_scientifique</td>
+<td>Nom scientifique du taxon observé</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>cd_nom</td>
+<td>CD_NOM du taxon</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>taxon_count_Q1</td>
+<td>Détection du taxon ou non sur le quadrat 1</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="odd">
+<td>taxon_count_Q2</td>
+<td>Détection du taxon ou non sur le quadrat 2</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="even">
+<td>taxon_count_Q3</td>
+<td>Détection du taxon ou non sur le quadrat 3</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="odd">
+<td>taxon_count_Q4</td>
+<td>Détection du taxon ou non sur le quadrat 4</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="even">
+<td>taxon_count_Q5</td>
+<td>Détection du taxon ou non sur le quadrat 5</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="odd">
+<td>taxon_count_Q6</td>
+<td>Détection du taxon ou non sur le quadrat 6</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="even">
+<td>taxon_count_Q7</td>
+<td>Détection du taxon ou non sur le quadrat 7</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="odd">
+<td>taxon_count_Q8</td>
+<td>Détection du taxon ou non sur le quadrat 8</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="even">
+<td>taxon_count_Q9</td>
+<td>Détection du taxon ou non sur le quadrat 9</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="odd">
+<td>taxon_count_Q10</td>
+<td>Détection du taxon ou non sur le quadrat 10</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="even">
+<td>taxon_count_hors_quadrat</td>
+<td>Détection du taxon ou non hors quadrat</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="odd">
+<td>taxon_liste_florilege</td>
+<td>Est-ce que le taxon appartient ou non à la liste Florilèges</td>
+<td>0 ou 1</td>
+</tr>
+<tr class="even">
+<td>date_creation_bdd</td>
+<td>Date de la création de l’observation en base de données</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>date_modification_bdd</td>
+<td>Date de la modification de l’observation en base de données</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>session_duration</td>
+<td>Durée de la session en secondes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>longitude</td>
+<td>Longitude du site</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>latitude</td>
+<td>Latitude du site</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="problèmes-potentiels" class="level3">
 <h3 class="anchored" data-anchor-id="problèmes-potentiels">Problèmes potentiels</h3>

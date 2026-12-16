@@ -54,6 +54,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -338,13 +367,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>surface</td>
-<td>Surface du site en m^2</td>
+<td>Surface du site en <span class="math inline">\(m^2\)</span></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td>objectifs</td>
 <td>Usage du site</td>
-<td>Liste à choix</td>
+<td>Liste à choix (“autre”, “biodiversite”, “esthetique”, “fourrage”, “paturage”, “recreatif”, “reduction-des-couts-d’entretien”, ““)</td>
 </tr>
 <tr class="even">
 <td>objectifs_autre</td>
@@ -388,12 +417,12 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>frequence_travail_sol</td>
-<td>Fréquence des travaux du sol (liste fermée)</td>
+<td>Fréquence des travaux du sol</td>
 <td>Liste à choix (“A la mise en place”, “Aucun”, “Autre”, “Je ne sais pas”, “Régulier”, NA)</td>
 </tr>
 <tr class="odd">
 <td>frequence_travail_sol_autre</td>
-<td>Si fréquence “Autre”, possibilité de préciser</td>
+<td>Fréquence des travaux du sol</td>
 <td>Remplissage libre</td>
 </tr>
 <tr class="even">
@@ -408,7 +437,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>frequence_amendement</td>
-<td>Fréquence des amendements (liste fermée)</td>
+<td>Fréquence des amendements</td>
 <td>Liste à choix (“A la mise en place”, “Aucun”, “Autre”, “Je ne sais pas”, “Régulier”, NA)</td>
 </tr>
 <tr class="odd">
@@ -578,12 +607,12 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>milieux</td>
-<td></td>
-<td>Liste à choix</td>
+<td>Milieux du site</td>
+<td>Liste à choix (“autre”, “bati”, “bois”, “champ-friche”, “chemin-(pieton,-velo)”, “culture”, “eau”, “gazon”, “je-ne-sais-pas”, “prairie”, “route”, “voie-ferree”)</td>
 </tr>
 <tr class="odd">
 <td>milieux_autre</td>
-<td></td>
+<td>Milieux du site</td>
 <td>Remplissage libre</td>
 </tr>
 <tr class="even">
