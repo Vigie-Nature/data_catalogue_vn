@@ -1,10 +1,96 @@
 ## Spipoll {.unnumbered}
 
-Ici on décrit le jeu de données Spipoll
+Lancé en 2010, le Spipoll a pour objectif de documenter de façon standardisée les interactions entre plantes et pollinisateurs. Le protocole consiste à sélectionner une plante et à photographier pendant 20 minutes les insectes et autres organismes posés dessus. Le protocole peut être appliqué tout au long de l'année.
+
+Les « instantanés » des communautés d’insectes actifs sur les fleurs des plantes obtenus par les participant.e.s au Spipoll permettront de mieux comprendre la dynamique de la pollinisation, les variations spatiales et temporelles de la structuration des communautés, et les liens positifs ou non qu'elles entretiennent avec les divers facteurs environnementaux et humains.
+
+<br>
+
+### [Protocole](https://www.vigienature.fr/fr/spipoll) et saisie
+
+Sélectionner une plante en fleur et photographier tous les insectes sur cette même espèce de plante dans un rayon de 5 mètres pendant 20 minutes.
+
+Par étape :
+
+- Prendre en photo une fleur de cette plante, une de ses feuilles et la plante en entier, et l'identifier en utilisant PlantNet ;
+
+- Évaluer et noter les conditions météorologiques (température, vent, nébulosité). Prendre en photo le paysage à proximité de la plante échantillonnée qui sera décrit au moment de la saisie des données ;
+
+- Durant les 20 minutes, photographier les animaux situés sur les appareils floraux ;
+
+- Une fois les 20 minutes écoulées, trier et recadrer les photos par espèce ou groupe d'espèces ;
+
+- Déposer les photos sur le site du Spipoll et identifier chacun des organismes grâce à la clé d'identification(description des éléments visibles sur la photo : yeux, ailes, pattes, couleurs, antennes, etc.) ;
+
+- Les membres de la communauté vont pouvoir vérifier, valider et commenter les organismes identifiés dans cette "collection".
+
+Une identification est considérée comme correcte si 3 membres de la communauté du Spipoll ont validé l'identification.
+
+::: {.callout-note collapse="true" title="Chronologie des types de saisie"}
+Depuis 2019, les données sont saisies dans une base de données via [la plateforme](https://www.spipoll.org/) développée et maintenue par l'équipe Mosaic.
+
+**Protocole long** : Avant 2019 les participants pouvaient effectuer leurs observations au-delà des 20 minutes préconisées par le protocole. A partir de 2019 le temps d'observation est standardisé et les sessions plus longues ne sont plus possibles. Les sessions d'observation avec un temps supérieur à 20 minutes sont flaggées en base, et l'export à plat contient un champn `protocole_long` qui prend la valeur `1` pour ces sessions.
+
+**PlantNet** : Avant 2019 les participants pouvaient identifier la plante via une clé d'identification. Les plantes échantillonnées étaient donc attribuées à une valeur dans une liste fermée qui pouvaient correspondre à des taxons terminaux (par ex: `Le Romarin (Rosmarinus officinalis)`) ou à des regroupements taxonomiques ou morphoplogiques (par ex : `Les Jacinthes à fleurs bleues (des espèces des genres Hyacinthus et Hyacynthoides)` ou `Les Primevères jaunes (des espèces du genre Primula)`. A partir de 2019 la saisie intègre l'identification automatique via l'outil PlantNet.
+
+**Dénomination plus précise** : Les participants ont la possibilité de fournir des précisions sur l'identification de certains organismes, notamment quand la clé d'identification du Spipoll ne permet pas d'atteindre une précision taxonomique satisfaisante. Ce champ, en texte libre à la base, évolue à partir de 2024 pour faire le lien avec TaxRef (avec notamment un champ `taxon_CdNomtaxref`). Comme tous les membres de la communauté peuvent proposer des dénominations plus précises, la valeur du champ `taxon_denominationPlusPrecise` dans l'export correspond à la dernière proposition faite par un ou une participant.e.
+:::
 
 ### Description des champs
 
-[champs export spipoll](https://docs.google.com/spreadsheets/d/1v9Sd7cNzvrDxbCi9u0tnKZgz2Op6j7k2owASv5aepNU/edit?gid=1889212484#gid=1889212484)
+| Nom du champ | Description | Format attendu |
+|------------------------|------------------------|------------------------|
+| `observation_id` | Identifiant unique de l'observation | nombre, NA pour les sessions sans observations |
+| `session_id` | Identifiant unique de la session d'observation (une collection spipoll) | nombre |
+| `session_name` | Nom de la session d'observation |  |
+| `protocole_long` | Temps d'observation supérieur à 20 minutes ? | booléen, 1 si le temps d'observation est supérieur à 20min |
+| `user_id` | Identifiant unique du participant | nombre |
+| `user_pseudo` | Pseudo du participant | nombre |
+| `user_token` | Token unique participant | UUID |
+| `commentaire` | Informations complémentaires fournies par le participant | string, texte libre |
+| `plante_sc` | Nom scientifique de la plante échantillonnée | string |
+| `plante_fr` | Nom vernaculaire plante échantillonnée |  |
+| `plante_long_name` | Nom complet plante échantillonnée |  |
+| `plante_precision` | Informations complétmentaires sur la plante fournies par le participant | string, texte libre |
+| `plante_inconnue` | Plante non identifiée | \[1, 0 , NA\], 1 si la plante n'a pas été identifiée |
+| `plante_caractere` | Plante spontanée ou plantée | \["spontanée", "plantée", "ne se prononce pas"\] |
+| `photo_fleur` | URL de la photo de la fleur | lien https |
+| `photo_plante` | URL de la photo de la plante | lien https |
+| `photo_feuille` | URL de la photo de la feuille | lien https |
+| `photo_lieu` | URL de la photo du lieu | lien https |
+| `latitude` | Latitude | WGS84 |
+| `longitude` | Longitude | WGS84 |
+| `code_postal` | Code postal | nombre, sauf pour coordonnées hors France |
+| `habitat` | Liste des catégories d'habitat  | string, combinaisons de valeurs à cocher |
+| `distance_ruche` | Distance à la ruche la plus proche (m) | nombre |
+| `grande_culture` | Session effectuée en grand culture | \["Oui", "Non", "je ne sais pas"\] |
+| `session_date` | Date de la session | AAAA-MM-JJ |
+| `session_starting_time` | Heure de début | AAA-MM-JJ h:m:s |
+| `session_ending_time` | Heure de fin | AAA-MM-JJ h:m:s |
+| `nebulosite` | Couverture nuageuse | \["0-25%", "25-50%", "50-75%", "75-100%"\] |
+| `temperature` | Température | \["\<10°C", "10-20°C", "20-30°C", "\>30°C"\] |
+| `vent` | Appréciation force du vent | \["nul", "faible, irrégulier", "faible continu", "fort, irrégulier", "fort, continu"\] |
+| `fleur_ombre` | Fleur à l'ombre | \[0, 1\] |
+| `insecte_sc` | Nom scientifique pollinisateur | string |
+| `insecte_fr` | Nom vernaculaire pollinisateur | string |
+| `taxon` | Nom complet pollinisateur | string |
+| `insecte_rang` | Rang taxonomique du taxon identifié | string |
+| `insecte_ordre` | Ordre taxonomique du taxon identifié | string |
+| `insecte_denominationPlusPrecise` | Denomination plus preciseidentifié | string, lien avec TaxRef |
+| `insecte_CdNomtaxref` | Code de référence TaxRef pour la dénomination plus précise | nombre |
+| `taxon_count` | Nombre maximum d'individus observés | string, catégories |
+| `insecte_commentaire` | Commentaire sur l'identification proposée | string |
+| `insecte_photo_1` | URL de la photo n°1 du pollinisateur | lien https |
+| `insecte_photo_2` | URL de la photo n°2 du pollinisateur | lien https |
+| `insecte_vu_sur_fleur` | Position pollinisateur sur fleur | \[0, 1\] |
+| `nb_validation` | Nombre de validations pour l'identification proposée | nombre de 0 à 3 |
+| `nb_suggestion` | Nombre de suggestions de ré-identification en cours | nombre |
+| `date_creation_bdd` | Date de création en base de données | AAA-MM-JJ h:m:s |
+| `date_update_bdd` | Date de modification en base | AAA-MM-JJ h:m:s |
+| `annee` | Année de la session d'observation | nombre |
+| `groupes` | Grand groupe taxonomique du pollinisateur | string |
+
+<br>
 
 ### Détail des filtres appliqués
 
@@ -12,9 +98,8 @@ Ici on décrit le jeu de données Spipoll
 
 ### Colonnes ajoutées / valeurs modifiées
 
--  Ajout d'une colonne `groupes` pour simplifier la gestion des ordres dans la description taxonomique : Les ordres "Blattodea",  "Dermaptera", "Mecoptera",  "Neuroptera", "Opiliones",  "Orthoptera", "Ephemeroptera", "Collembola", "Raphidioptera" sont regroupés sous la valeur "Autres"
+- Ajout d'une colonne `groupes` pour simplifier la gestion des ordres dans la description taxonomique : Les ordres "Blattodea", "Dermaptera", "Mecoptera", "Neuroptera", "Opiliones", "Orthoptera", "Ephemeroptera", "Collembola", "Raphidioptera" sont regroupés sous la valeur "Autres"
 
 - Changement des valeurs du champ `insecte_ordre` pour passer en français
 
 - Les valeurs `NAs` des champs `protocole_long` et `validation` sont remplacées par des `O`
-
