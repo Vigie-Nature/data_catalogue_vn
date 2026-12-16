@@ -25,8 +25,6 @@ Entre 2006 et 2018 inclus, les participations étaient mensuelles et non hebdoma
 2025 : Cyberattaque bloquant l'accès aux sites de saisie de données de juillet 2025 à janvier 2026
 :::
 
-[Site OPJ](https://www.sciences-participatives-au-jardin.org/edito/papillons)
-
 ### Description des tables et des champs
 
 | Nom du champ | Description | Méthode d'encodage |
