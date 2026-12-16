@@ -240,7 +240,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#description-des-champs" id="toc-description-des-champs" class="nav-link active" data-scroll-target="#description-des-champs">Description des champs</a></li>
+  <li><a href="#protocole-et-saisie" id="toc-protocole-et-saisie" class="nav-link active" data-scroll-target="#protocole-et-saisie">Protocole et saisie</a></li>
+  <li><a href="#description-des-champs" id="toc-description-des-champs" class="nav-link" data-scroll-target="#description-des-champs">Description des champs</a></li>
   <li><a href="#détail-des-filtres-appliqués" id="toc-détail-des-filtres-appliqués" class="nav-link" data-scroll-target="#détail-des-filtres-appliqués">Détail des filtres appliqués</a></li>
   <li><a href="#colonnes-ajoutées-valeurs-modifiées" id="toc-colonnes-ajoutées-valeurs-modifiées" class="nav-link" data-scroll-target="#colonnes-ajoutées-valeurs-modifiées">Colonnes ajoutées / valeurs modifiées</a></li>
   </ul>
@@ -268,10 +269,306 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Ici on décrit le jeu de données Spipoll</p>
+<p>Lancé en 2010, le Spipoll a pour objectif de documenter de façon standardisée les interactions entre plantes et pollinisateurs. Le protocole consiste à sélectionner une plante et à photographier pendant 20 minutes les insectes et autres organismes posés dessus. Le protocole peut être appliqué tout au long de l’année.</p>
+<p>Les « instantanés » des communautés d’insectes actifs sur les fleurs des plantes obtenus par les participant.e.s au Spipoll permettront de mieux comprendre la dynamique de la pollinisation, les variations spatiales et temporelles de la structuration des communautés, et les liens positifs ou non qu’elles entretiennent avec les divers facteurs environnementaux et humains.</p>
+<p><br></p>
+<section id="protocole-et-saisie" class="level3">
+<h3 class="anchored" data-anchor-id="protocole-et-saisie"><a href="https://www.vigienature.fr/fr/spipoll">Protocole</a> et saisie</h3>
+<p>Sélectionner une plante en fleur et photographier tous les insectes sur cette même espèce de plante dans un rayon de 5 mètres pendant 20 minutes.</p>
+<p>Par étape :</p>
+<ul>
+<li><p>Prendre en photo une fleur de cette plante, une de ses feuilles et la plante en entier, et l’identifier en utilisant PlantNet ;</p></li>
+<li><p>Évaluer et noter les conditions météorologiques (température, vent, nébulosité). Prendre en photo le paysage à proximité de la plante échantillonnée qui sera décrit au moment de la saisie des données ;</p></li>
+<li><p>Durant les 20 minutes, photographier les animaux situés sur les appareils floraux ;</p></li>
+<li><p>Une fois les 20 minutes écoulées, trier et recadrer les photos par espèce ou groupe d’espèces ;</p></li>
+<li><p>Déposer les photos sur le site du Spipoll et identifier chacun des organismes grâce à la clé d’identification(description des éléments visibles sur la photo : yeux, ailes, pattes, couleurs, antennes, etc.) ;</p></li>
+<li><p>Les membres de la communauté vont pouvoir vérifier, valider et commenter les organismes identifiés dans cette “collection”.</p></li>
+</ul>
+<p>Une identification est considérée comme correcte si 3 membres de la communauté du Spipoll ont validé l’identification.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Chronologie des types de saisie">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Chronologie des types de saisie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Depuis 2019, les données sont saisies dans une base de données via <a href="https://www.spipoll.org/">la plateforme</a> développée et maintenue par l’équipe Mosaic.</p>
+<p><strong>Protocole long</strong> : Avant 2019 les participants pouvaient effectuer leurs observations au-delà des 20 minutes préconisées par le protocole. A partir de 2019 le temps d’observation est standardisé et les sessions plus longues ne sont plus possibles. Les sessions d’observation avec un temps supérieur à 20 minutes sont flaggées en base, et l’export à plat contient un champn <code>protocole_long</code> qui prend la valeur <code>1</code> pour ces sessions.</p>
+<p><strong>PlantNet</strong> : Avant 2019 les participants pouvaient identifier la plante via une clé d’identification. Les plantes échantillonnées étaient donc attribuées à une valeur dans une liste fermée qui pouvaient correspondre à des taxons terminaux (par ex: <code>Le Romarin (Rosmarinus officinalis)</code>) ou à des regroupements taxonomiques ou morphoplogiques (par ex : <code>Les Jacinthes à fleurs bleues (des espèces des genres Hyacinthus et Hyacynthoides)</code> ou <code>Les Primevères jaunes (des espèces du genre Primula)</code>. A partir de 2019 la saisie intègre l’identification automatique via l’outil PlantNet.</p>
+<p><strong>Dénomination plus précise</strong> : Les participants ont la possibilité de fournir des précisions sur l’identification de certains organismes, notamment quand la clé d’identification du Spipoll ne permet pas d’atteindre une précision taxonomique satisfaisante. Ce champ, en texte libre à la base, évolue à partir de 2024 pour faire le lien avec TaxRef (avec notamment un champ <code>taxon_CdNomtaxref</code>). Comme tous les membres de la communauté peuvent proposer des dénominations plus précises, la valeur du champ <code>taxon_denominationPlusPrecise</code> dans l’export correspond à la dernière proposition faite par un ou une participant.e.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="description-des-champs" class="level3">
 <h3 class="anchored" data-anchor-id="description-des-champs">Description des champs</h3>
-<p><a href="https://docs.google.com/spreadsheets/d/1v9Sd7cNzvrDxbCi9u0tnKZgz2Op6j7k2owASv5aepNU/edit?gid=1889212484#gid=1889212484">champs export spipoll</a></p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nom du champ</th>
+<th>Description</th>
+<th>Format attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>observation_id</code></td>
+<td>Identifiant unique de l’observation</td>
+<td>nombre, NA pour les sessions sans observations</td>
+</tr>
+<tr class="even">
+<td><code>session_id</code></td>
+<td>Identifiant unique de la session d’observation (une collection spipoll)</td>
+<td>nombre</td>
+</tr>
+<tr class="odd">
+<td><code>session_name</code></td>
+<td>Nom de la session d’observation</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>protocole_long</code></td>
+<td>Temps d’observation supérieur à 20 minutes ?</td>
+<td>booléen, 1 si le temps d’observation est supérieur à 20min</td>
+</tr>
+<tr class="odd">
+<td><code>user_id</code></td>
+<td>Identifiant unique du participant</td>
+<td>nombre</td>
+</tr>
+<tr class="even">
+<td><code>user_pseudo</code></td>
+<td>Pseudo du participant</td>
+<td>nombre</td>
+</tr>
+<tr class="odd">
+<td><code>user_token</code></td>
+<td>Token unique participant</td>
+<td>UUID</td>
+</tr>
+<tr class="even">
+<td><code>commentaire</code></td>
+<td>Informations complémentaires fournies par le participant</td>
+<td>string, texte libre</td>
+</tr>
+<tr class="odd">
+<td><code>plante_sc</code></td>
+<td>Nom scientifique de la plante échantillonnée</td>
+<td>string</td>
+</tr>
+<tr class="even">
+<td><code>plante_fr</code></td>
+<td>Nom vernaculaire plante échantillonnée</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plante_long_name</code></td>
+<td>Nom complet plante échantillonnée</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plante_precision</code></td>
+<td>Informations complétmentaires sur la plante fournies par le participant</td>
+<td>string, texte libre</td>
+</tr>
+<tr class="odd">
+<td><code>plante_inconnue</code></td>
+<td>Plante non identifiée</td>
+<td>[1, 0 , NA], 1 si la plante n’a pas été identifiée</td>
+</tr>
+<tr class="even">
+<td><code>plante_caractere</code></td>
+<td>Plante spontanée ou plantée</td>
+<td>[“spontanée”, “plantée”, “ne se prononce pas”]</td>
+</tr>
+<tr class="odd">
+<td><code>photo_fleur</code></td>
+<td>URL de la photo de la fleur</td>
+<td>lien https</td>
+</tr>
+<tr class="even">
+<td><code>photo_plante</code></td>
+<td>URL de la photo de la plante</td>
+<td>lien https</td>
+</tr>
+<tr class="odd">
+<td><code>photo_feuille</code></td>
+<td>URL de la photo de la feuille</td>
+<td>lien https</td>
+</tr>
+<tr class="even">
+<td><code>photo_lieu</code></td>
+<td>URL de la photo du lieu</td>
+<td>lien https</td>
+</tr>
+<tr class="odd">
+<td><code>latitude</code></td>
+<td>Latitude</td>
+<td>WGS84</td>
+</tr>
+<tr class="even">
+<td><code>longitude</code></td>
+<td>Longitude</td>
+<td>WGS84</td>
+</tr>
+<tr class="odd">
+<td><code>code_postal</code></td>
+<td>Code postal</td>
+<td>nombre, sauf pour coordonnées hors France</td>
+</tr>
+<tr class="even">
+<td><code>habitat</code></td>
+<td>Liste des catégories d’habitat&nbsp;</td>
+<td>string, combinaisons de valeurs à cocher</td>
+</tr>
+<tr class="odd">
+<td><code>distance_ruche</code></td>
+<td>Distance à la ruche la plus proche (m)</td>
+<td>nombre</td>
+</tr>
+<tr class="even">
+<td><code>grande_culture</code></td>
+<td>Session effectuée en grand culture</td>
+<td>[“Oui”, “Non”, “je ne sais pas”]</td>
+</tr>
+<tr class="odd">
+<td><code>session_date</code></td>
+<td>Date de la session</td>
+<td>AAAA-MM-JJ</td>
+</tr>
+<tr class="even">
+<td><code>session_starting_time</code></td>
+<td>Heure de début</td>
+<td>AAA-MM-JJ h:m:s</td>
+</tr>
+<tr class="odd">
+<td><code>session_ending_time</code></td>
+<td>Heure de fin</td>
+<td>AAA-MM-JJ h:m:s</td>
+</tr>
+<tr class="even">
+<td><code>nebulosite</code></td>
+<td>Couverture nuageuse</td>
+<td>[“0-25%”, “25-50%”, “50-75%”, “75-100%”]</td>
+</tr>
+<tr class="odd">
+<td><code>temperature</code></td>
+<td>Température</td>
+<td>[“&lt;10°C”, “10-20°C”, “20-30°C”, “&gt;30°C”]</td>
+</tr>
+<tr class="even">
+<td><code>vent</code></td>
+<td>Appréciation force du vent</td>
+<td>[“nul”, “faible, irrégulier”, “faible continu”, “fort, irrégulier”, “fort, continu”]</td>
+</tr>
+<tr class="odd">
+<td><code>fleur_ombre</code></td>
+<td>Fleur à l’ombre</td>
+<td>[0, 1]</td>
+</tr>
+<tr class="even">
+<td><code>insecte_sc</code></td>
+<td>Nom scientifique pollinisateur</td>
+<td>string</td>
+</tr>
+<tr class="odd">
+<td><code>insecte_fr</code></td>
+<td>Nom vernaculaire pollinisateur</td>
+<td>string</td>
+</tr>
+<tr class="even">
+<td><code>taxon</code></td>
+<td>Nom complet pollinisateur</td>
+<td>string</td>
+</tr>
+<tr class="odd">
+<td><code>insecte_rang</code></td>
+<td>Rang taxonomique du taxon identifié</td>
+<td>string</td>
+</tr>
+<tr class="even">
+<td><code>insecte_ordre</code></td>
+<td>Ordre taxonomique du taxon identifié</td>
+<td>string</td>
+</tr>
+<tr class="odd">
+<td><code>insecte_denominationPlusPrecise</code></td>
+<td>Denomination plus preciseidentifié</td>
+<td>string, lien avec TaxRef</td>
+</tr>
+<tr class="even">
+<td><code>insecte_CdNomtaxref</code></td>
+<td>Code de référence TaxRef pour la dénomination plus précise</td>
+<td>nombre</td>
+</tr>
+<tr class="odd">
+<td><code>taxon_count</code></td>
+<td>Nombre maximum d’individus observés</td>
+<td>string, catégories</td>
+</tr>
+<tr class="even">
+<td><code>insecte_commentaire</code></td>
+<td>Commentaire sur l’identification proposée</td>
+<td>string</td>
+</tr>
+<tr class="odd">
+<td><code>insecte_photo_1</code></td>
+<td>URL de la photo n°1 du pollinisateur</td>
+<td>lien https</td>
+</tr>
+<tr class="even">
+<td><code>insecte_photo_2</code></td>
+<td>URL de la photo n°2 du pollinisateur</td>
+<td>lien https</td>
+</tr>
+<tr class="odd">
+<td><code>insecte_vu_sur_fleur</code></td>
+<td>Position pollinisateur sur fleur</td>
+<td>[0, 1]</td>
+</tr>
+<tr class="even">
+<td><code>nb_validation</code></td>
+<td>Nombre de validations pour l’identification proposée</td>
+<td>nombre de 0 à 3</td>
+</tr>
+<tr class="odd">
+<td><code>nb_suggestion</code></td>
+<td>Nombre de suggestions de ré-identification en cours</td>
+<td>nombre</td>
+</tr>
+<tr class="even">
+<td><code>date_creation_bdd</code></td>
+<td>Date de création en base de données</td>
+<td>AAA-MM-JJ h:m:s</td>
+</tr>
+<tr class="odd">
+<td><code>date_update_bdd</code></td>
+<td>Date de modification en base</td>
+<td>AAA-MM-JJ h:m:s</td>
+</tr>
+<tr class="even">
+<td><code>annee</code></td>
+<td>Année de la session d’observation</td>
+<td>nombre</td>
+</tr>
+<tr class="odd">
+<td><code>groupes</code></td>
+<td>Grand groupe taxonomique du pollinisateur</td>
+<td>string</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
 </section>
 <section id="détail-des-filtres-appliqués" class="level3">
 <h3 class="anchored" data-anchor-id="détail-des-filtres-appliqués">Détail des filtres appliqués</h3>
